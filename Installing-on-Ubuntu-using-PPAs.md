@@ -1,6 +1,10 @@
 `sudo apt-get install dpkg-dev`
 
-`sudo apt-get source nginx`
+'sudo add-apt-repository ppa:nginx/stable'
+
+'sudo apt-get update'
+
+`apt-get source nginx`
 
 `cd /usr/src/nginx`
 
