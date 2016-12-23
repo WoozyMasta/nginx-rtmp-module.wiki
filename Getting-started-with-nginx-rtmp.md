@@ -2,7 +2,7 @@
 
 Build Utilities
 
-   sudo apt-get install build-essential libpcre3 libpcre3-dev libssl-dev
+    sudo apt-get install build-essential libpcre3 libpcre3-dev libssl-dev
 
 Make and CD to build directory (home)
 
