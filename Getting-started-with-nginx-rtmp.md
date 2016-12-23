@@ -140,6 +140,11 @@ Use this `nginx.conf` instead of stock config:
         }
     }
 
+Restart nginx with:
+
+    sudo /usr/local/nginx/sbin/nginx -s stop
+    sudo /usr/local/nginx/sbin/nginx
+
 ## Statistics
 
 Navigate your browser to `http://localhost:8080/stat` to see current
