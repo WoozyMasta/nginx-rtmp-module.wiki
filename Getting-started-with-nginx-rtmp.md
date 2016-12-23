@@ -20,12 +20,6 @@ Download & unpack nginx (you can also use svn)
 
 Build nginx with nginx-rtmp
 
-    ./configure --add-module=/usr/build/nginx-rtmp-module
-    make
-    make install
-
-For nginx 1.3.4-1.5.0 more options are needed
-
     sudo ./configure --with-http_ssl_module --add-module=../nginx-rtmp-module
     sudo make
     sudo make install
