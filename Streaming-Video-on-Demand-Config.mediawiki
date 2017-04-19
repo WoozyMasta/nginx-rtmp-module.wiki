@@ -1,5 +1,7 @@
 
+To set up RTMP support you need to add rtmp{} section to nginx.conf (can be found in PREFIX/conf/nginx.conf). Stock nginx.conf contains only http{} section.
 
+ sudo nano /usr/local/nginx/conf/nginx.conf
 
  worker_processes  1;
  
@@ -63,4 +65,8 @@ To see some statistics about the streaming, we must to copy stats.xml in the fol
 
  mkdir /var/www
  cp /root/nginx/nginx-rtmp-module/stat.xsl /var/www/
+
+Restart nginx with
+
+ sudo /usr/local/nginx/sbin/nginx
 
