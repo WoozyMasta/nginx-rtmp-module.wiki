@@ -43,3 +43,8 @@ To set up RTMP support you need to add rtmp{} section to nginx.conf (can be foun
 
  sudo nano /usr/local/nginx/conf/nginx.conf
 
+Restart nginx with:
+ 
+    sudo /usr/local/nginx/sbin/nginx -s stop
+    sudo /usr/local/nginx/sbin/nginx
+
