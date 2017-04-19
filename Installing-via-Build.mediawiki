@@ -22,7 +22,7 @@ Download & unpack nginx
 
 Build nginx with nginx-rtmp
 
- sudo ./configure --add-module=/root/nginx/nginx-rtmp-module/ --with-http_ssl_module
+ sudo ./configure --with-http_ssl_module --add-module=../nginx-rtmp-module
  sudo make
  sudo make install
 
