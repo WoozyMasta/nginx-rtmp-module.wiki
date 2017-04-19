@@ -30,4 +30,8 @@ Start nginx Server
 
  sudo /usr/local/nginx/sbin/nginx
 
+Test NGINX via a web browser
+ http://<server IP>
+
+
 
