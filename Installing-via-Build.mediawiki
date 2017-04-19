@@ -31,7 +31,7 @@ Build nginx with nginx-rtmp
 Create a configuration file for Nginx
 
  cd /usr/local/nginx-streaming/conf
- mv nginx.conf nginx.cong.bkp
+ mv nginx.conf nginx.conf.bak
  nano nginx.conf
 
 Start nginx Server
