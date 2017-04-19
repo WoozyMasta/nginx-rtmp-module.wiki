@@ -34,7 +34,7 @@
                push rtmp://a.rtmp.youtube.com/live2/[streamkeyfromyoutube];
               }
         }
- }  
+    }  
     
 ### Re-translate remote stream
 
