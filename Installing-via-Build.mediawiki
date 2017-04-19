@@ -33,5 +33,7 @@ Start nginx Server
 Test NGINX via a web browser
  http://<server IP>
 
+To set up RTMP support you need to add rtmp{} section to nginx.conf (can be found in PREFIX/conf/nginx.conf). Stock nginx.conf contains only http{} section.
 
+ sudo nano /usr/local/nginx/conf/nginx.conf
 
