@@ -20,15 +20,35 @@
         }
     }
 
+### Forward live broadcast service
+ 
+    rtmp {
+     server{
+         listen 1935;
+         chunk_size 4096;
+ 
+         application live {
+               live on;
+               record off;
+               push rtmp://live.twitch.tv/app/[streamkeyfromtwitch];
+               push rtmp://a.rtmp.youtube.com/live2/[streamkeyfromyoutube];
+              }
+        }
+ }  
+    
 ### Re-translate remote stream
 
     rtmp {
-        server {
-            listen 1935;
-            application tv {
-                live on;
-                pull rtmp://cdn.example.com:443/programs/main pageUrl=http://www.example.com/index.html name=maintv;
-            }
+     server{
+         listen 1935;
+         chunk_size 4096;
+ 
+         application live {
+               live on;
+               record off;
+               push rtmp://live.twitch.tv/app/[streamkeyfromtwitch];
+               push rtmp://a.rtmp.youtube.com/live2/[streamkeyfromyoutube];
+              }
         }
     }
 
