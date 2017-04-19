@@ -70,3 +70,15 @@ Restart nginx with
 
  sudo /usr/local/nginx/sbin/nginx
 
+As we defined in the Nginx configuration, the server can find some mp4 files in /var/mp4s or flv files in /var/flvs.
+
+Download an mp4 into /var/mp4s
+
+Now, if you have a video player which supports RTMP protocol (eg: VLC), you can play it directly there.
+
+From the VLC menu, Media->Open Network Stream.
+
+In the URL field we input:
+
+ rtmp://<IP_OF_THE_SERVER>:1935/vod2/sample.mp4
+
