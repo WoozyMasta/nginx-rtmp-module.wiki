@@ -23,6 +23,12 @@ Download & unpack nginx
 Build nginx with nginx-rtmp
 
  sudo ./configure --with-http_ssl_module --add-module=../nginx-rtmp-module
+
+or if status module is required
+
+ sudo ./configure --with-http_ssl_module --add-module=../nginx-rtmp-module --with-http_stub_status_module
+
+Install
  sudo make
  sudo make install
 
