@@ -48,3 +48,6 @@ Restart nginx with:
     sudo /usr/local/nginx/sbin/nginx -s stop
     sudo /usr/local/nginx/sbin/nginx
 
+Install FFmpeg
+
+    sudo apt-get install ffmpeg
