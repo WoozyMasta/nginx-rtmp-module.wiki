@@ -10,7 +10,7 @@
 
 `sudo vi debian/rules`
 
-Edit the rules and at then end of the add-modules configuration string add
+Edit the rules and at the end of the add-modules configuration string add
 `--add-module=/usr/src/nginx/nginx-rtmp-module \`
 
 If installing for the first time build nginx dependancies.
