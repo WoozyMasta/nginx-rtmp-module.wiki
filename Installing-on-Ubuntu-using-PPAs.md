@@ -13,7 +13,7 @@
 Edit the rules and at the end of the add-modules configuration string add
 `--add-module=/usr/src/nginx/nginx-rtmp-module \`
 
-If installing for the first time build nginx dependancies.
+If installing for the first time build nginx dependencies.
 
 `sudo apt-get build-dep nginx`
 
