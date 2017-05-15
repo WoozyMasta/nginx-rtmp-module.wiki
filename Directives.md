@@ -1232,7 +1232,7 @@ Default is sequential.
 
     hls_fragment_naming system;
 
-### hls_fragment_naming_granularity
+#### hls_fragment_naming_granularity
 Syntax: `hls_fragment_naming_granularity number`  
 Context: rtmp, server, application  
 
