@@ -17,7 +17,7 @@ If installing for the first time build nginx dependencies.
 
 `sudo apt-get build-dep nginx`
 
-`dpkg-buildpackage -b`
+`sudo dpkg-buildpackage -b`
 
 (wait for a while while it builds... a really long while... like you might want to go grab a meal)
 
