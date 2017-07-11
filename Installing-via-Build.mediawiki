@@ -9,6 +9,7 @@ Create Build Directory
 Build Utilities
 
  sudo apt-get install git gcc make libpcre3-dev libssl-dev
+*Amazon Linux: sudo yum install git gcc make pcre-devel openssl-devel
 
 Download & unpack latest nginx-rtmp
 
