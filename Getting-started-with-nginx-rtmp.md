@@ -4,6 +4,8 @@ Build Utilities
 
     sudo apt-get install build-essential libpcre3 libpcre3-dev libssl-dev
 
+On Amazon Linux:
+    sudo yum install git gcc make pcre-devel openssl-devel
 Make and CD to build directory (home)
 
     sudo mkdir ~/build && cd ~/build
