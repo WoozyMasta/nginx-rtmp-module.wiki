@@ -176,9 +176,13 @@ Streaming and encoding audio (Nellymoser) and video (Sorenson H263)
 
     ffmpeg -re -i /var/Videos/test.mp4 -c:v flv -c:a nellymoser -ar 44100 -ac 1 -f flv rtmp://localhost/myapp/mystream
 
-## Publishing video from webcam
+## Publishing video from webcam (Linux)
 
     ffmpeg -f video4linux2 -i /dev/video0 -c:v libx264 -an -f flv rtmp://localhost/myapp/mystream
+
+## Publishing video from webcam (MacOS)
+
+    ffmpeg -f avfoundation -framerate 30 -i "0" -c:v libx264 -an -f flv rtmp://localhost/myapp/mystream
 
 ## Playing with ffplay
 
