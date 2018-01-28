@@ -1180,7 +1180,7 @@ Context: rtmp, server, application
 
 Toggles HLS continuous mode. In this mode HLS sequence number
 is started from where it stopped last time. Old fragments are
-keeped. Default is off.
+kept. Default is off.
 
     hls_continuous on;
 
