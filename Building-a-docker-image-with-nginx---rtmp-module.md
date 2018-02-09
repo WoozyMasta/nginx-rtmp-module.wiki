@@ -1,7 +1,7 @@
 Create a `Dockerfile` with the following:
 
 ```Dockerfile
-FROM ubuntu
+FROM ubuntu:xenial
 
 # Building in the docker image increases the size because all the deps are installed
 # if these are done in separate RUN commands they get put into diff. layers and removing later has no effect apparently
