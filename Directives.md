@@ -363,7 +363,7 @@ Context: rtmp, server, application
 
 #### exec_options
 Syntax: `exec_options on|off`  
-Context: rtmp, server, application
+Context: rtmp, server, application (see #1316)
 
 The directive toggles exec options mode. When activated you can
 add exec-family directive options. The only exec option supported is `name`.
@@ -371,16 +371,16 @@ This option makes it possible to apply exec only to specified stream.
 Default if off.
 
     exec_options on;
-    # call on_publish only for "mystream"
-    exec_publish http://localhost/on_publish name=mystream;
+    # call my_on_publish_command only for "mystream"
+    exec_publish my_on_publish_command name=mystream;
 
-    # call on_play only for "another"
-    exec_play http://localhost/on_play name=another;
+    # call my_on_play_command only for "another"
+    exec_play my_on_play_command name=another;
 
     # execute different ffmpeg's for different streams
-    exec_pull http://example.com/abc.ts -c copy -f flv rtmp://localhost/$name/$app name=mystream;
-    exec_pull http://my.example.com/tele.ts -c copy -f flv rtmp://localhost/$name/$app name=tv;
-    exec_pull http://enother.example.com/hello/f.ts -c copy -f flv rtmp://localhost/$name/$app name=fun;
+    exec_pull ffmpeg -i http://example.com/abc.ts -c copy -f flv rtmp://localhost/$name/$app name=mystream;
+    exec_pull ffmpeg -i http://my.example.com/tele.ts -c copy -f flv rtmp://localhost/$name/$app name=tv;
+    exec_pull ffmpeg -i http://enother.example.com/hello/f.ts -c copy -f flv rtmp://localhost/$name/$app name=fun;
 
 #### exec_static
 Syntax: `exec_static command arg*`  
