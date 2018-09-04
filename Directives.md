@@ -363,7 +363,7 @@ Context: rtmp, server, application
 
 #### exec_options
 Syntax: `exec_options on|off`  
-Context: rtmp, ~~server, application~~ (see [#1316](https://github.com/arut/nginx-rtmp-module/issues/1316))
+Context: ~~rtmp, server,~~ application (see [#1316](https://github.com/arut/nginx-rtmp-module/issues/1316))
 
 The directive toggles exec options mode. When activated you can
 add exec-family directive options. The only exec option supported is `name`.
