@@ -5,7 +5,7 @@ Build Utilities
     sudo apt-get install build-essential libpcre3 libpcre3-dev libssl-dev
 
 On Amazon Linux:
-    sudo yum install git gcc make pcre-devel openssl-devel
+    sudo yum install git gcc make pcre-devel openssl-devel zlib1g-dev
 
 Make and CD to build directory (home)
 
@@ -17,9 +17,9 @@ Download & unpack latest nginx-rtmp (you can also use http)
 
 Download & unpack nginx (you can also use svn)
 
-    sudo wget http://nginx.org/download/nginx-1.12.0.tar.gz
-    sudo tar xzf nginx-1.12.0.tar.gz
-    cd nginx-1.12.0
+    sudo wget http://nginx.org/download/nginx-1.14.1.tar.gz
+    sudo tar xzf nginx-1.14.1.tar.gz
+    cd nginx-1.14.1
 
 Build nginx with nginx-rtmp
 
