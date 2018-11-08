@@ -191,3 +191,7 @@ Streaming and encoding audio (Nellymoser) and video (Sorenson H263)
 ## Publishing and playing with flash
 
 See `test/rtmp-publisher` directory for test flash applets and html.
+
+## Publishing with OBS (Open Broadcast Software)
+
+From OBS settings on the Stream tab change the type to Custom Streaming Server and the URL to rtmp://localhost/myapp and the steam key to your stream name like "mystream"
