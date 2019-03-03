@@ -2,7 +2,7 @@
 
 Build Utilities
 
-    sudo apt-get install build-essential libpcre3 libpcre3-dev libssl-dev
+    sudo apt-get install build-essential libpcre3 libpcre3-dev libssl-dev git zlib1g-dev -y
 
 On Amazon Linux:
     sudo yum install git gcc make pcre-devel openssl-devel zlib1g-dev
