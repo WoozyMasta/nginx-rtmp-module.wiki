@@ -1,1 +1,1 @@
-please update this!
+Take Stream Key and URL and start stream
