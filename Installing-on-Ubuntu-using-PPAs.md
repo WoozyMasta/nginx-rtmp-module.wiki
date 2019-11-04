@@ -17,7 +17,7 @@ If installing for the first time build nginx dependencies.
 
 `sudo apt-get build-dep nginx`
 
-`sudo dpkg-buildpackage -b`
+`sudo dpkg-buildpackage -b -uc -us` _(This command generates an unsigned deb files for local use.)_
 
 (wait for a while while it builds... a really long while... like you might want to go grab a meal)
 
