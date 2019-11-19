@@ -306,12 +306,12 @@ please keep the original `PATH` variable value with the following nginx directiv
     env PATH; 
 
 The following ffmpeg call transcodes incoming stream to HLS-ready
-stream (H264/AAC). FFmpeg should be compiled with libx264 & libfaac support
+stream (H264/AAC). FFmpeg should be compiled with libx264 support
 for this example to work.
 
     application src {
         live on;
-        exec_push ffmpeg -i rtmp://localhost/src/$name -vcodec libx264 -vprofile baseline -g 10 -s 300x200 -acodec libfaac -ar 44100 -ac 1 -f flv rtmp://localhost/hls/$name 2>>/var/log/ffmpeg-$name.log;
+        exec_push ffmpeg -i rtmp://localhost/src/$name -vcodec libx264 -vprofile baseline -g 10 -s 300x200 -acodec aac -ar 44100 -ac 1 -f flv rtmp://localhost/hls/$name 2>>/var/log/ffmpeg-$name.log;
     }
 
     application hls {
@@ -1278,9 +1278,9 @@ parameters.
                 live on;
 
                 exec ffmpeg -i rtmp://localhost/src/$name
-                  -c:a libfdk_aac -b:a 32k  -c:v libx264 -b:v 128K -f flv rtmp://localhost/hls/$name_low
-                  -c:a libfdk_aac -b:a 64k  -c:v libx264 -b:v 256k -f flv rtmp://localhost/hls/$name_mid
-                  -c:a libfdk_aac -b:a 128k -c:v libx264 -b:v 512K -f flv rtmp://localhost/hls/$name_hi;
+                  -c:a aac -b:a 32k  -c:v libx264 -b:v 128K -f flv rtmp://localhost/hls/$name_low
+                  -c:a aac -b:a 64k  -c:v libx264 -b:v 256k -f flv rtmp://localhost/hls/$name_mid
+                  -c:a aac -b:a 128k -c:v libx264 -b:v 512K -f flv rtmp://localhost/hls/$name_hi;
             }
 
             application hls {
