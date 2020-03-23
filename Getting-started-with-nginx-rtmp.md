@@ -17,9 +17,9 @@ Download & unpack latest nginx-rtmp (you can also use http)
 
 Download & unpack nginx (you can also use svn)
 
-    sudo wget http://nginx.org/download/nginx-1.14.1.tar.gz
-    sudo tar xzf nginx-1.14.1.tar.gz
-    cd nginx-1.14.1
+    sudo wget http://nginx.org/download/nginx-1.14.2.tar.gz
+    sudo tar xzf nginx-1.14.2.tar.gz
+    cd nginx-1.14.2
 
 Build nginx with nginx-rtmp
 
