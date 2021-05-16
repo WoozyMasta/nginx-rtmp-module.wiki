@@ -1,4 +1,4 @@
-_** https://star-history.t9t.io/#ossrs/srs&nginx/nginx&arut/nginx-rtmp-module&meetecho/janus-gateway*_Table of Contents
+Table of Contents
 =================
 
 * [Core](#core)
