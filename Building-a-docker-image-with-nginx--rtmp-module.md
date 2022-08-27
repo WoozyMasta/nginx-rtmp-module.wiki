@@ -55,7 +55,6 @@ RUN cd nginx && ./auto/configure --add-module=../nginx-rtmp-module && make && ma
 FROM alpine:3.13.4 as nginx
 RUN apk add --update pcre ffmpeg
 COPY --from=builder /usr/local/nginx /usr/local/nginx
-ADD border.conf /usr/local/nginx/conf/nginx.conf
 ENTRYPOINT ["/usr/local/nginx/sbin/nginx"]
 CMD ["-g", "daemon off;"]
 ```
