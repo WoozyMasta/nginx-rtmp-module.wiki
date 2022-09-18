@@ -25,7 +25,7 @@ Download & unpack nginx
 
 Build nginx with nginx-rtmp
 
- ./configure --with-http_ssl_module --add-module=../nginx-rtmp-module --with-debug --with-cc-opt="-Wimplicit-fallthrough=0"
+ sudo ./configure --with-http_ssl_module --add-module=../nginx-rtmp-module --with-debug --with-cc-opt="-Wimplicit-fallthrough=0"
 
 or if status module is required
 
