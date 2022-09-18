@@ -15,21 +15,21 @@ On Amazon Linux:
 
 Download & unpack latest nginx-rtmp
 
- sudo git clone git://github.com/arut/nginx-rtmp-module.git
+ sudo git clone https://github.com/arut/nginx-rtmp-module.git
 
 Download & unpack nginx
 
- sudo wget http://nginx.org/download/nginx-1.12.0.tar.gz
- sudo tar xzf nginx-1.12.0.tar.gz
- cd nginx-1.12.0
+ sudo wget https://nginx.org/download/nginx-1.21.0.tar.gz
+ sudo tar xzf nginx-1.21.0.tar.gz
+ cd nginx-1.21.0.tar.gz
 
 Build nginx with nginx-rtmp
 
- sudo ./configure --with-http_ssl_module --add-module=../nginx-rtmp-module
+ ./configure --with-http_ssl_module --add-module=../nginx-rtmp-module --with-debug --with-cc-opt="-Wimplicit-fallthrough=0"
 
 or if status module is required
 
- sudo ./configure --with-http_ssl_module --add-module=../nginx-rtmp-module --with-http_stub_status_module
+ sudo ./configure --with-http_ssl_module --add-module=../nginx-rtmp-module --with-http_stub_status_module --with-debug --with-cc-opt="-Wimplicit-fallthrough=0"
 
 Install
  sudo make
