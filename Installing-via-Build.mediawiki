@@ -1,5 +1,5 @@
 == Download, Build and Install ==
-
+For Ubuntu 22.04.1
 
 Create Build Directory
  cd ~
@@ -19,9 +19,9 @@ Download & unpack latest nginx-rtmp
 
 Download & unpack nginx
 
- sudo wget https://nginx.org/download/nginx-1.21.0.tar.gz
- sudo tar xzf nginx-1.21.0.tar.gz
- cd nginx-1.21.0
+ wget https://nginx.org/download/nginx-1.23.1.tar.gz
+ sudo tar xzf nginx-1.23.1.tar.gz
+ cd nginx-1.23.1
 
 Build nginx with nginx-rtmp
 
