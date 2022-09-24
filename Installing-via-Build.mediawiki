@@ -21,7 +21,7 @@ Download & unpack nginx
 
  sudo wget https://nginx.org/download/nginx-1.21.0.tar.gz
  sudo tar xzf nginx-1.21.0.tar.gz
- cd nginx-1.21.0.tar.gz
+ cd nginx-1.21.0
 
 Build nginx with nginx-rtmp
 
