@@ -279,7 +279,7 @@ first argument. There are no assumptions about what this process should
 do. However this feature is useful with ffmpeg for stream
 transcoding. FFmpeg is supposed to connect to nginx-rtmp as a client 
 and output transcoded stream back to nginx-rtmp as publisher. Substitutions
-of form $var/${var} can be used within command line:
+of form `$var`/`${var}` can be used within command line:
 * $name - stream name
 * $app - application name
 * $addr - client address
