@@ -1870,3 +1870,53 @@ dynamic_push_key_max_len 256;
 ```
 
 [More details about dynamic push](Dynamic-push)
+
+---
+
+## Dynamic exec
+
+## dynamic_exec_arg
+
+Syntax: `dynamic_exec_arg <key> <command> [arg ...]`  
+Context: application  
+Platform: Linux / FreeBSD / macOS (not supported on Windows)
+
+Spawns an external process when the named query argument is present in the
+publish URL. The process is killed automatically when the stream ends.
+
+Multiple `dynamic_exec_arg` directives are allowed. Each one defines an
+independent command that fires only when its key is matched — different
+publishers can trigger different combinations of processes from a single
+`application {}` block.
+
+Available substitution variables in command arguments:
+
+| Variable | Value                                            |
+|----------|--------------------------------------------------|
+| `$value` | Value of the matched query argument (stream key) |
+| `$name`  | Stream name                                      |
+| `$app`   | Application name                                 |
+| `$args`  | Full query string                                |
+
+```nginx
+application live {
+    live on;
+    record off;
+
+    dynamic_exec_arg tw /usr/bin/ffmpeg
+        -loglevel warning
+        -i rtmp://127.0.0.1:1935/live/$name
+        -c:v libx264 -preset veryfast -b:v 5500k
+        -c:a aac -b:a 160k
+        -f flv rtmp://live.twitch.tv/app/$value;
+
+    dynamic_exec_arg kk /usr/bin/ffmpeg
+        -loglevel warning
+        -i rtmp://127.0.0.1:1935/live/$name
+        -c:v libx264 -preset veryfast -b:v 3500k
+        -c:a aac -b:a 128k
+        -f flv rtmps://ingest.global-contribute.live-video.net/app/$value;
+}
+```
+
+[More details about dynamic exec](Dynamic-exec)
