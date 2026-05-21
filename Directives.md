@@ -1,133 +1,12 @@
-# Table of Contents
+# Core
 
-* [Core](#core)
-  * [rtmp](#rtmp)
-  * [server](#server)
-  * [listen](#listen)
-  * [application](#application)
-  * [timeout](#timeout)
-  * [ping](#ping)
-  * [ping_timeout](#ping_timeout)
-  * [max_streams](#max_streams)
-  * [ack_window](#ack_window)
-  * [chunk_size](#chunk_size)
-  * [max_queue](#max_queue)
-  * [max_message](#max_message)
-  * [buflen](#buflen)
-  * [out_queue](#out_queue)
-  * [out_cork](#out_cork)
-* [Access](#access)
-  * [allow](#allow)
-  * [deny](#deny)
-* [Exec](#exec)
-  * [exec_push](#exec_push)
-  * [exec_pull](#exec_pull)
-  * [exec](#exec)
-  * [exec_options](#exec_options)
-  * [exec_static](#exec_static)
-  * [exec_kill_signal](#exec_kill_signal)
-  * [respawn](#respawn)
-  * [respawn_timeout](#respawn_timeout)
-  * [exec_publish](#exec_publish)
-  * [exec_play](#exec_play)
-  * [exec_play_done](#exec_play_done)
-  * [exec_publish_done](#exec_publish_done)
-  * [exec_record_done](#exec_record_done)
-* [Live](#live)
-  * [live](#live)
-  * [meta](#meta)
-  * [interleave](#interleave)
-  * [wait_key](#wait_key)
-  * [wait_video](#wait_video)
-  * [publish_notify](#publish_notify)
-  * [drop_idle_publisher](#drop_idle_publisher)
-  * [sync](#sync)
-  * [play_restart](#play_restart)
-  * [idle_streams](#idle_streams)
-* [Record](#record)
-  * [record](#record)
-  * [record_path](#record_path)
-  * [record_suffix](#record_suffix)
-  * [record_unique](#record_unique)
-  * [record_append](#record_append)
-  * [record_lock](#record_lock)
-  * [record_max_size](#record_max_size)
-  * [record_max_frames](#record_max_frames)
-  * [record_interval](#record_interval)
-  * [recorder](#recorder)
-  * [record_notify](#record_notify)
-* [Video on demand](#video-on-demand)
-  * [play](#play)
-  * [play_temp_path](#play_temp_path)
-  * [play_local_path](#play_local_path)
-* [Relay](#relay)
-  * [pull](#pull)
-  * [push](#push)
-  * [push_reconnect](#push_reconnect)
-  * [session_relay](#session_relay)
-* [Notify](#notify)
-  * [on_connect](#on_connect)
-  * [on_play](#on_play)
-  * [on_publish](#on_publish)
-  * [on_done](#on_done)
-  * [on_play_done](#on_play_done)
-  * [on_publish_done](#on_publish_done)
-  * [on_record_done](#on_record_done)
-  * [on_update](#on_update)
-  * [notify_update_timeout](#notify_update_timeout)
-  * [notify_update_strict](#notify_update_strict)
-  * [notify_relay_redirect](#notify_relay_redirect)
-  * [notify_method](#notify_method)
-* [HLS](#hls)
-  * [hls](#hls)
-  * [hls_path](#hls_path)
-  * [hls_fragment](#hls_fragment)
-  * [hls_playlist_length](#hls_playlist_length)
-  * [hls_sync](#hls_sync)
-  * [hls_continuous](#hls_continuous)
-  * [hls_nested](#hls_nested)
-  * [hls_base_url](#hls_base_url)
-  * [hls_cleanup](#hls_cleanup)
-  * [hls_fragment_naming](#hls_fragment_naming)
-  * [hls_fragment_naming_granularity](#hls_fragment_naming_granularity)
-  * [hls_fragment_slicing](#hls_fragment_slicing)
-  * [hls_variant](#hls_variant)
-  * [hls_type](#hls_type)
-  * [hls_keys](#hls_keys)
-  * [hls_key_path](#hls_key_path)
-  * [hls_key_url](#hls_key_url)
-  * [hls_fragments_per_key](#hls_fragments_per_key)
-* [MPEG-DASH](#mpeg-dash)
-  * [dash](#dash)
-  * [dash_path](#dash_path)
-  * [dash_fragment](#dash_fragment)
-  * [dash_playlist_length](#dash_playlist_length)
-  * [dash_nested](#dash_nested)
-  * [dash_cleanup](#dash_cleanup)
-* [Access log](#access-log)
-  * [access_log](#access_log)
-  * [log_format](#log_format)
-* [Limits](#limits)
-  * [max_connections](#max_connections)
-* [Statistics](#statistics)
-  * [rtmp_stat](#rtmp_stat)
-  * [rtmp_stat_stylesheet](#rtmp_stat_stylesheet)
-* [Multi-worker live streaming](#multi-worker-live-streaming)
-  * [rtmp_auto_push](#rtmp_auto_push)
-  * [rtmp_auto_push_reconnect](#rtmp_auto_push_reconnect)
-  * [rtmp_socket_dir](#rtmp_socket_dir)
-* [Control](#control)
-  * [rtmp_control](#rtmp_control)
-
-## Core
-
-### rtmp
+## rtmp
 
 syntax: `rtmp { ... }`  
 context: root  
 The block which holds all RTMP settings
 
-### server
+## server
 
 syntax: `server { ... }`  
 context: rtmp  
@@ -140,7 +19,7 @@ rtmp {
 }
 ```
 
-### listen
+## listen
 
 syntax: `listen (addr[:port]|port|unix:path) [bind] [ipv6only=on|off]`  
 `[so_keepalive=on|off|keepidle:keepintvl:keepcnt|proxy_protocol]`  
@@ -154,7 +33,7 @@ server {
 }
 ```
 
-### application
+## application
 
 syntax: `application name { ... }`  
 context: server  
@@ -170,7 +49,7 @@ server {
 }
 ```
 
-### timeout
+## timeout
 
 syntax: `timeout value`  
 context: rtmp, server  
@@ -184,7 +63,7 @@ keepalive or RTMP ping. Default is 1 minute.
 timeout 60s;
 ```
 
-### ping
+## ping
 
 syntax: `ping value`  
 context: rtmp, server  
@@ -200,14 +79,14 @@ ping 3m;
 ping_timeout 30s;
 ```
 
-### ping_timeout
+## ping_timeout
 
 syntax: `ping_timeout value`  
 context: rtmp, server  
 
 See ping description above.
 
-### max_streams
+## max_streams
 
 syntax: `max_streams value`  
 context: rtmp, server  
@@ -220,7 +99,7 @@ audio, video etc. Default value is 32 which is usually ok for many cases.
 max_streams 32;
 ```
 
-### ack_window
+## ack_window
 
 syntax: `ack_window value`  
 context: rtmp, server  
@@ -233,7 +112,7 @@ which peer should send acknowledge packet to remote side. Default value is
 ack_window 5000000;
 ```
 
-### chunk_size
+## chunk_size
 
 syntax: `chunk_size value`  
 context: rtmp, server  
@@ -245,9 +124,9 @@ this value the lower CPU overhead. This value cannot be less than 128.
 chunk_size 4096;
 ```
 
-### max_queue
+## max_queue
 
-### max_message
+## max_message
 
 syntax: `max_queue value`  
 context: rtmp, server  
@@ -262,7 +141,7 @@ very large which can be a problem for server stability. Default value
 max_message 1M;
 ```
 
-### buflen
+## buflen
 
 syntax: `buflen time`  
 context: rtmp, server  
@@ -274,13 +153,13 @@ before playing and resets this setting. Default is `1000 ms`.
 buflen 5s;
 ```
 
-### out_queue
+## out_queue
 
-### out_cork
+## out_cork
 
 ## Access
 
-### allow
+## allow
 
 Syntax: `allow [play|publish] address|subnet|all`  
 Context: rtmp, server, application  
@@ -295,7 +174,7 @@ allow play 192.168.0.0/24;
 deny play all;
 ```
 
-### deny
+## deny
 
 Syntax: `deny [play|publish] address|subnet|all`  
 Context: rtmp, server, application  
@@ -304,7 +183,7 @@ See allow for description.
 
 ## Exec
 
-### exec_push
+## exec_push
 
 Syntax: `exec_push command arg*`  
 Context: rtmp, server, application
@@ -365,7 +244,7 @@ application hls {
 }
 ```
 
-### exec_pull
+## exec_pull
 
 Syntax: `exec_pull command arg*`  
 Context: rtmp, server, application
@@ -405,14 +284,14 @@ application myapp {
 }
 ```
 
-### exec
+## exec
 
 Syntax: `exec command arg*`  
 Context: rtmp, server, application
 
 `exec` is an alias of `exec_push`
 
-### exec_options
+## exec_options
 
 Syntax: `exec_options on|off`  
 Context: ~~rtmp, server,~~ application (see [#1316](https://github.com/arut/nginx-rtmp-module/issues/1316))
@@ -436,7 +315,7 @@ exec_pull ffmpeg -i http://my.example.com/tele.ts -c copy -f flv rtmp://localhos
 exec_pull ffmpeg -i http://another.example.com/hello/f.ts -c copy -f flv rtmp://localhost/$name/$app name=fun;
 ```
 
-### exec_static
+## exec_static
 
 Syntax: `exec_static command arg*`  
 Context: rtmp, server, application
@@ -448,7 +327,7 @@ Does not support substitutions since has no session context.
 exec_static ffmpeg -i http://example.com/video.ts -c copy -f flv rtmp://localhost/myapp/mystream;
 ```
 
-### exec_kill_signal
+## exec_kill_signal
 
 Syntax: `exec_kill_signal signal`  
 Context: rtmp, server, application  
@@ -462,7 +341,7 @@ exec_kill_signal usr1;
 exec_kill_signal 3;
 ```
 
-### respawn
+## respawn
 
 Syntax: `respawn on|off`  
 Context: rtmp, server, application  
@@ -474,7 +353,7 @@ is still on. Default is on;
 respawn off;
 ```
 
-### respawn_timeout
+## respawn_timeout
 
 Syntax: `respawn_timeout timeout`  
 Context: rtmp, server, application  
@@ -486,7 +365,7 @@ Default is 5 seconds.
 respawn_timeout 10s;
 ```
 
-### exec_publish
+## exec_publish
 
 Syntax: `exec_publish command arg*`  
 Context: rtmp, server, application
@@ -496,7 +375,7 @@ publish event. Return code is not analyzed. Substitutions of `exec`
 are supported here as well. In addition `args` variable is supported
 holding query string arguments.
 
-### exec_play
+## exec_play
 
 Syntax: `exec_play command arg*`  
 Context: rtmp, server, application
@@ -505,7 +384,7 @@ Specifies external command with arguments to be executed on
 play event. Return code is not analyzed. Substitution list
 is the same as for `exec_publish`.
 
-### exec_play_done
+## exec_play_done
 
 Syntax: `exec_play_done command arg*`  
 Context: rtmp, server, application
@@ -514,7 +393,7 @@ Specifies external command with arguments to be executed on
 play_done event. Return code is not analyzed. Substitution list
 is the same as for `exec_publish`.
 
-### exec_publish_done
+## exec_publish_done
 
 Syntax: `exec_publish_done command arg*`  
 Context: rtmp, server, application
@@ -523,7 +402,7 @@ Specifies external command with arguments to be executed on
 publish_done event. Return code is not analyzed. Substitution list
 is the same as for `exec_publish`.
 
-### exec_record_done
+## exec_record_done
 
 Syntax: `exec_record_done command arg*`  
 Context: rtmp, server, application, recorder
@@ -551,7 +430,7 @@ exec_record_done ffmpeg -y -i $path -acodec libmp3lame -ar 44100 -ac 1 -vcodec l
 
 ## Live
 
-### live
+## live
 
 Syntax: `live on|off`  
 Context: rtmp, server, application  
@@ -562,7 +441,7 @@ Toggles live mode i.e. one-to-many broadcasting.
 live on;
 ```
 
-### meta
+## meta
 
 Syntax: `meta on|copy|off`  
 Context: rtmp, server, application  
@@ -578,7 +457,7 @@ Defaults to on.
 meta copy;
 ```
 
-### interleave
+## interleave
 
 Syntax: `interleave on|off`  
 Context: rtmp, server, application  
@@ -591,7 +470,7 @@ Defaults to off.
 interleave on;
 ```
 
-### wait_key
+## wait_key
 
 Syntax: `wait_key on|off`  
 Context: rtmp, server, application  
@@ -602,7 +481,7 @@ Makes video stream start with a key frame. Defaults to off.
 wait_key on;
 ```
 
-### wait_video
+## wait_video
 
 Syntax: `wait_video on|off`  
 Context: rtmp, server, application  
@@ -619,7 +498,7 @@ Recent versions of IE need this option to be enabled for normal playback.
 wait_video on;
 ```
 
-### publish_notify
+## publish_notify
 
 Syntax: `publish_notify on|off`  
 Context: rtmp, server, application  
@@ -631,7 +510,7 @@ subscribers. Defaults to off.
 publish_notify on;
 ```
 
-### drop_idle_publisher
+## drop_idle_publisher
 
 Syntax: `drop_idle_publisher timeout`  
 Context: rtmp, server, application  
@@ -644,7 +523,7 @@ connection is in publish mode (after sending `publish` command).
 drop_idle_publisher 10s;
 ```
 
-### sync
+## sync
 
 Syntax: `sync timeout`  
 Context: rtmp, server, application  
@@ -659,7 +538,7 @@ absolute frame is sent fixing that. Default is 300ms.
 sync 10ms;
 ```
 
-### play_restart
+## play_restart
 
 Syntax: `play_restart on|off`  
 Context: rtmp, server, application  
@@ -673,7 +552,7 @@ playback. Default is off.
 play_restart off;
 ```
 
-### idle_streams
+## idle_streams
 
 Syntax: `idle_streams on|off`  
 Context: rtmp, server, application  
@@ -688,7 +567,7 @@ idle_streams off;
 
 ## Record
 
-### record
+## record
 
 syntax: `record [off|all|audio|video|keyframes|manual]*`  
 context: rtmp, server, application, recorder  
@@ -713,7 +592,7 @@ record all;
 record audio keyframes;
 ```
 
-### record_path
+## record_path
 
 syntax: `record_path path`  
 context: rtmp, server, application, recorder  
@@ -724,7 +603,7 @@ Specifies record path to put recorded flv files to.
 record_path /tmp/rec;
 ```
 
-### record_suffix
+## record_suffix
 
 syntax: `record_suffix value`  
 context: rtmp, server, application, recorder  
@@ -746,7 +625,7 @@ will produce files of the form `mystream-24-Apr-13-18:23:38.flv`.
 All supported `strftime` format options can be found on
 [strftime man page](http://pubs.opengroup.org/onlinepubs/009695399/functions/strftime.html).
 
-### record_unique
+## record_unique
 
 syntax: `record_unique on|off`  
 context: rtmp, server, application, recorder  
@@ -758,7 +637,7 @@ is re-written each time new recording takes place. Default is off.
 record_unique on;
 ```
 
-### record_append
+## record_append
 
 syntax: `record_append on|off`  
 context: rtmp, server, application, recorder  
@@ -771,7 +650,7 @@ data and the new data in file. Default is off.
 record_append on;
 ```
 
-### record_lock
+## record_lock
 
 syntax: `record_lock on|off`  
 context: rtmp, server, application, recorder  
@@ -797,7 +676,7 @@ sys.stderr.close()
 fcntl.lockf(open(sys.argv[1], "a"), fcntl.LOCK_EX|fcntl.LOCK_NB)
 ```
 
-### record_max_size
+## record_max_size
 
 syntax: `record_max_size size`  
 context: rtmp, server, application, recorder  
@@ -808,7 +687,7 @@ Set maximum recorded file size.
 record_max_size 128K;
 ```
 
-### record_max_frames
+## record_max_frames
 
 syntax: `record_max_frames nframes`  
 context: rtmp, server, application, recorder  
@@ -819,7 +698,7 @@ Sets maximum number of video frames per recorded file.
 record_max_frames 2;
 ```
 
-### record_interval
+## record_interval
 
 syntax: `record_interval time`  
 context: rtmp, server, application, recorder
@@ -838,7 +717,7 @@ record_interval 1s;
 record_interval 15m;
 ```
 
-### recorder
+## recorder
 
 syntax: `recorder name {...}`  
 context: application
@@ -869,7 +748,7 @@ application {
 }
 ```
 
-### record_notify
+## record_notify
 
 syntax: `record_notify on|off`  
 context: rtmp, server, application, recorder  
@@ -889,7 +768,7 @@ recorder myrec {
 
 ## Video on demand
 
-### play
+## play
 
 Syntax: `play dir|http://loc [dir|http://loc]*`  
 Context: rtmp, server, application  
@@ -941,7 +820,7 @@ ffplay rtmp://localhost/vod//dir/file.flv
 The two slashes after `vod` make ffplay use `vod` and application name
 and the rest of the url as playpath.
 
-### play_temp_path
+## play_temp_path
 
 Syntax: `play_temp_path dir`  
 Context: rtmp, server, application  
@@ -954,7 +833,7 @@ play_temp_path /www;
 play http://example.com/videos;
 ```
 
-### play_local_path
+## play_local_path
 
 Syntax: `play_local_path dir`  
 Context: rtmp, server, application  
@@ -977,7 +856,7 @@ play /tmp/videos http://example.com/videos;
 
 ## Relay
 
-### pull
+## pull
 
 Syntax: `pull url [key=value]*`  
 Context: application  
@@ -1016,7 +895,7 @@ pull rtmp://cdn2.example.com/another/a?b=1&c=d pageUrl=http://www.example.com/vi
 pull rtmp://cdn.example.com/main/ch?id=12563 name=channel_a static;
 ```
 
-### push
+## push
 
 Syntax: `push url [key=value]*`  
 Context: application  
@@ -1024,7 +903,7 @@ Context: application
 Push has the same syntax as pull. Unlike pull push directive publishes stream
 to remote server.
 
-### push_reconnect
+## push_reconnect
 
 Syntax: `push_reconnect time`  
 Context: rtmp, server, application  
@@ -1036,7 +915,7 @@ Default is 3 seconds.
 push_reconnect 1s;
 ```
 
-### session_relay
+## session_relay
 
 Syntax: `session_relay on|off`  
 Context: rtmp, server, application  
@@ -1051,7 +930,7 @@ session_relay on;
 
 ## Notify
 
-### on_connect
+## on_connect
 
 Syntax: `on_connect url`  
 Context: rtmp, server  
@@ -1114,7 +993,7 @@ location /on_connect {
 }
 ```
 
-### on_play
+## on_play
 
 Syntax: `on_play url`  
 Context: rtmp, server, application  
@@ -1187,7 +1066,7 @@ accessed with the url `rtmp://localhost/app/movie?a=100&b=face&foo=bar` then
 on_play http://example.com/my_callback;
 ```
 
-### on_publish
+## on_publish
 
 Syntax: `on_publish url`  
 Context: rtmp, server, application  
@@ -1196,7 +1075,7 @@ The same as on_play above with the only difference that this directive sets
 callback on publish command. Instead of remote pull push is performed in
 this case.
 
-### on_done
+## on_done
 
 Syntax: `on_done url`  
 Context: rtmp, server, application  
@@ -1204,21 +1083,21 @@ Context: rtmp, server, application
 Sets play/publish terminate callback. All the above applies here. However
 HTTP status code is not checked for this callback.
 
-### on_play_done
+## on_play_done
 
 Syntax: `on_play_done url`  
 Context: rtmp, server, application  
 
 Same behavior as `on_done` but only for play end event.
 
-### on_publish_done
+## on_publish_done
 
 Syntax: `on_publish_done url`  
 Context: rtmp, server, application  
 
 Same behavior as `on_done` but only for publish end event.
 
-### on_record_done
+## on_record_done
 
 syntax: `on_record_done url`  
 context: rtmp, server, application, recorder  
@@ -1235,7 +1114,7 @@ Example
 on_record_done http://example.com/recorded;
 ```
 
-### on_update
+## on_update
 
 syntax: `on_update url`  
 context: rtmp, server, application  
@@ -1256,7 +1135,7 @@ for each user.
 on_update http://example.com/update;
 ```
 
-### notify_update_timeout
+## notify_update_timeout
 
 syntax: `notify_update_timeout timeout`  
 context: rtmp, server, application  
@@ -1268,7 +1147,7 @@ notify_update_timeout 10s;
 on_update http://example.com/update;
 ```
 
-### notify_update_strict
+## notify_update_strict
 
 syntax: `notify_update_strict on|off`  
 context: rtmp, server, application  
@@ -1284,7 +1163,7 @@ notify_update_strict on;
 on_update http://example.com/update;
 ```
 
-### notify_relay_redirect
+## notify_relay_redirect
 
 syntax: `notify_relay_redirect on|off`  
 context: rtmp, server, application  
@@ -1297,7 +1176,7 @@ Default is off.
 notify_relay_redirect on;
 ```
 
-### notify_method
+## notify_method
 
 syntax: `notify_method get|post`  
 context: rtmp, server, application, recorder  
@@ -1325,7 +1204,7 @@ location /on_play {
 
 ## HLS
 
-### hls
+## hls
 
 Syntax: `hls on|off`  
 Context: rtmp, server, application  
@@ -1359,7 +1238,7 @@ http {
 }
 ```
 
-### hls_path
+## hls_path
 
 Syntax: `hls_path path`  
 Context: rtmp, server, application  
@@ -1367,14 +1246,14 @@ Context: rtmp, server, application
 Sets HLS playlist and fragment directory. If the directory does not
 exist it will be created.
 
-### hls_fragment
+## hls_fragment
 
 Syntax: `hls_fragment time`  
 Context: rtmp, server, application  
 
 Sets HLS fragment length. Defaults to 5 seconds.
 
-### hls_playlist_length
+## hls_playlist_length
 
 Syntax: `hls_playlist_length time`  
 Context: rtmp, server, application  
@@ -1385,7 +1264,7 @@ Sets HLS playlist length. Defaults to 30 seconds.
 hls_playlist_length 10m;
 ```
 
-### hls_sync
+## hls_sync
 
 Syntax: `hls_sync time`  
 Context: rtmp, server, application  
@@ -1398,7 +1277,7 @@ from low-resolution RTMP (1KHz) to high-resolution MPEG-TS (90KHz).
 hls_sync 100ms;
 ```
 
-### hls_continuous
+## hls_continuous
 
 Syntax: `hls_continuous on|off`  
 Context: rtmp, server, application  
@@ -1411,7 +1290,7 @@ kept. Default is off.
 hls_continuous on;
 ```
 
-### hls_nested
+## hls_nested
 
 Syntax: `hls_nested on|off`  
 Context: rtmp, server, application  
@@ -1425,7 +1304,7 @@ Default is off.
 hls_nested on;
 ```
 
-### hls_base_url
+## hls_base_url
 
 Syntax: `hls_base_url url`  
 Context: rtmp, server, application  
@@ -1442,7 +1321,7 @@ fragments. Empty by default.
 hls_base_url http://myserver.com/hls/;
 ```
 
-### hls_cleanup
+## hls_cleanup
 
 Syntax: `hls_cleanup on|off`  
 Context: rtmp, server, application  
@@ -1455,7 +1334,7 @@ HLS fragments and playlists from HLS directory.
 hls_cleanup off;
 ```
 
-### hls_fragment_naming
+## hls_fragment_naming
 
 Syntax: `hls_fragment_naming sequential|timestamp|system`  
 Context: rtmp, server, application  
@@ -1472,7 +1351,7 @@ Default is sequential.
 hls_fragment_naming system;
 ```
 
-### hls_fragment_naming_granularity
+## hls_fragment_naming_granularity
 
 Syntax: `hls_fragment_naming_granularity number`  
 Context: rtmp, server, application  
@@ -1486,7 +1365,7 @@ hls_fragment_naming system;
 hls_fragment_naming_granularity 500;
 ```
 
-### hls_fragment_slicing
+## hls_fragment_slicing
 
 Syntax: `hls_fragment_slicing plain|aligned`  
 Context: rtmp, server, application  
@@ -1504,7 +1383,7 @@ Default is plain.
 hls_fragment_slicing aligned;
 ```
 
-### hls_variant
+## hls_variant
 
 Syntax: `hls_variant suffix [param*]`  
 Context: rtmp, server, application  
@@ -1548,7 +1427,7 @@ rtmp {
 }
 ```
 
-### hls_type
+## hls_type
 
 Syntax: `hls_type live|event`  
 Context: rtmp, server, application  
@@ -1563,7 +1442,7 @@ is enough for the whole event. Default is `live`;
 hls_type event;
 ```
 
-### hls_keys
+## hls_keys
 
 Syntax: `hls_keys on|off`  
 Context: rtmp, server, application  
@@ -1624,7 +1503,7 @@ rtmp {
 }
 ```
 
-### hls_key_path
+## hls_key_path
 
 Syntax: `hls_key_path path`  
 Context: rtmp, server, application  
@@ -1641,7 +1520,7 @@ is easier when these files are stored separately from playlist and fragments.
 hls_key_path /tmp/keys;
 ```
 
-### hls_key_url
+## hls_key_url
 
 Syntax: `hls_key_url url`  
 Context: rtmp, server, application  
@@ -1660,7 +1539,7 @@ Example playlist entry with the above setting
 #EXT-X-KEY:METHOD=AES-128,URI="https://myserver.com/keys/337.key",IV=0x00000000000000000000000000000151
 ```
 
-### hls_fragments_per_key
+## hls_fragments_per_key
 
 Syntax: `hls_fragments_per_key value`  
 Context: rtmp, server, application  
@@ -1676,7 +1555,7 @@ hls_fragments_per_key 10;
 
 ## MPEG-DASH
 
-### dash
+## dash
 
 Syntax: `dash on|off`  
 Context: rtmp, server, application  
@@ -1707,7 +1586,7 @@ http {
 }
 ```
 
-### dash_path
+## dash_path
 
 Syntax: `dash_path path`  
 Context: rtmp, server, application  
@@ -1715,14 +1594,14 @@ Context: rtmp, server, application
 Sets MPEG-DASH playlist and fragment directory. If the directory does not
 exists it will be created.
 
-### dash_fragment
+## dash_fragment
 
 Syntax: `dash_fragment time`  
 Context: rtmp, server, application  
 
 Sets MPEG-DASH fragment length. Defaults to 5 seconds.
 
-### dash_playlist_length
+## dash_playlist_length
 
 Syntax: `dash_playlist_length time`  
 Context: rtmp, server, application  
@@ -1733,7 +1612,7 @@ Sets MPEG-DASH playlist length. Defaults to 30 seconds.
 dash_playlist_length 10m;
 ```
 
-### dash_nested
+## dash_nested
 
 Syntax: `dash_nested on|off`  
 Context: rtmp, server, application  
@@ -1747,7 +1626,7 @@ Default is off.
 dash_nested on;
 ```
 
-### dash_cleanup
+## dash_cleanup
 
 Syntax: `dash_cleanup on|off`  
 Context: rtmp, server, application  
@@ -1763,7 +1642,7 @@ dash_cleanup off;
 
 ## Access log
 
-### access_log
+## access_log
 
 Syntax: `access_log off|path [format_name]`  
 Context: rtmp, server, application  
@@ -1782,7 +1661,7 @@ access_log logs/rtmp_access.log;
 access_log off;
 ```
 
-### log_format
+## log_format
 
 Syntax: `log_format format_name format`  
 Context: rtmp  
@@ -1816,7 +1695,7 @@ $bytes_received $bytes_sent "$pageurl" "$flashver" ($session_readable_time)
 
 ## Limits
 
-### max_connections
+## max_connections
 
 Syntax: `max_connections number`  
 Context: rtmp, server, application  
@@ -1832,7 +1711,7 @@ max_connections 100;
 Statistics module is NGINX HTTP module unlike all other modules listed
 here. Hence statistics directives should be located within http{} block.
 
-### rtmp_stat
+## rtmp_stat
 
 Syntax: `rtmp_stat all`  
 Context: http, server, location  
@@ -1855,7 +1734,7 @@ http {
 }
 ```
 
-### rtmp_stat_stylesheet
+## rtmp_stat_stylesheet
 
 Syntax: `rtmp_stat_stylesheet path`  
 Context: http, server, location  
@@ -1868,7 +1747,7 @@ in browser. See rtmp_stat description and example for more information.
 Multi-worker live streaming is implemented through pushing stream
 to remaining nginx workers.
 
-### rtmp_auto_push
+## rtmp_auto_push
 
 Syntax: `rtmp_auto_push on|off`  
 Context: root  
@@ -1876,7 +1755,7 @@ Context: root
 Toggles auto-push (multi-worker live streaming) mode.
 Default is off.
 
-### rtmp_auto_push_reconnect
+## rtmp_auto_push_reconnect
 
 Syntax: `rtmp_auto_push_reconnect timeout`  
 Context: root  
@@ -1884,7 +1763,7 @@ Context: root
 Sets auto-push reconnect timeout when worker is killed.
 Default is 100 milliseconds.
 
-### rtmp_socket_dir
+## rtmp_socket_dir
 
 Syntax: `rtmp_socket_dir dir`  
 Context: root  
@@ -1911,7 +1790,7 @@ rtmp {
 
 Control module is NGINX HTTP module and should be located within http{} block.
 
-### rtmp_control
+## rtmp_control
 
 Syntax: `rtmp_control all`  
 Context: http, server, location  
@@ -1934,7 +1813,7 @@ http {
 
 ## Dynamic push
 
-### dynamic_push_arg
+## dynamic_push_arg
 
 Syntax: `dynamic_push_arg <name> <url> [nokey]`  
 Context: application
@@ -1953,7 +1832,7 @@ dynamic_push_arg fb    rtmps://live-api-s.facebook.com:443/rtmp;
 dynamic_push_arg local rtmp://127.0.0.1:1936/live nokey;
 ```
 
-### dynamic_push_required
+## dynamic_push_required
 
 Syntax: `dynamic_push_required on | off`  
 Default: `dynamic_push_required off`  
@@ -1965,7 +1844,7 @@ When `on`, reject publish if no configured argument is present in the client URL
 dynamic_push_required off;
 ```
 
-### dynamic_push_strict
+## dynamic_push_strict
 
 Syntax: `dynamic_push_strict on | off`  
 Default: `dynamic_push_strict off`  
@@ -1977,7 +1856,7 @@ When `on`, reject publish if any push target fails to connect.
 dynamic_push_strict off;
 ```
 
-### dynamic_push_key_max_len
+## dynamic_push_key_max_len
 
 Syntax: `dynamic_push_key_max_len <size>`  
 Default: `dynamic_push_key_max_len 512`  
