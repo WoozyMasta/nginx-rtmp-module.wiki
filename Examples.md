@@ -1,68 +1,79 @@
-### Simple Video-on-Demand
+# Examples
 
-    rtmp {
-        server {
-            listen 1935;
-            application vod {
-                play /var/flvs;
-            }
+## Simple Video-on-Demand
+
+```conf
+rtmp {
+    server {
+        listen 1935;
+        application vod {
+            play /var/flvs;
         }
     }
+}
+```
 
-### Simple live broadcast service
+## Simple live broadcast service
 
-    rtmp {
-        server {
-            listen 1935;
-            application live {
-                live on;
-            }
+```conf
+rtmp {
+    server {
+        listen 1935;
+        application live {
+            live on;
         }
     }
+}
+```
 
-### Forward live broadcast service
- 
-    rtmp {
-     server{
-         listen 1935;
-         chunk_size 4096;
- 
-         application live {
-               live on;
-               record off;
-               push rtmp://live.twitch.tv/app/[streamkeyfromtwitch];
-               push rtmp://a.rtmp.youtube.com/live2/[streamkeyfromyoutube];
-              }
-        }
-    }  
-    
+## Forward live broadcast service
 
+```conf
+rtmp {
+ server{
+     listen 1935;
+     chunk_size 4096;
 
-### Re-translate remote stream with HLS support
+     application live {
+           live on;
+           record off;
+           push rtmp://live.twitch.tv/app/[streamkeyfromtwitch];
+           push rtmp://a.rtmp.youtube.com/live2/[streamkeyfromyoutube];
+          }
+    }
+}
+```
 
-    rtmp {
-        server {
-            listen 1935;
-            application tv {
-                live on;
+## Re-translate remote stream with HLS support
 
-                hls on;
-                hls_path /tmp/tv2;
-                hls_fragment 15s;
+```conf
+rtmp {
+    server {
+        listen 1935;
+        application tv {
+            live on;
 
-                pull rtmp://tv2.example.com:443/root/new name=tv2;
-            }
+            hls on;
+            hls_path /tmp/tv2;
+            hls_fragment 15s;
+
+            pull rtmp://tv2.example.com:443/root/new name=tv2;
         }
     }
+}
 
-    http {
-        server {
-            listen 80;
-            location /tv2 {
-                alias /tmp/tv2;
-            }
+http {
+    server {
+        listen 80;
+        location /tv2 {
+            alias /tmp/tv2;
         }
     }
-### Stream your X screen through RTMP
+}
+```
 
-    ffmpeg -f x11grab -follow_mouse centered -r 25 -s cif -i :0.0 -f flv rtmp://localhost/myapp/screen
+## Stream your X screen through RTMP
+
+```shell
+ffmpeg -f x11grab -follow_mouse centered -r 25 -s cif -i :0.0 -f flv rtmp://localhost/myapp/screen
+```

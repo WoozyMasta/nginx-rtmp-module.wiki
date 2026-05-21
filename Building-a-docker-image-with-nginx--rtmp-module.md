@@ -1,6 +1,8 @@
+# Container
+
 Create a `Dockerfile` with the following:
 
-#### Ubuntu
+## Ubuntu
 
 ```Dockerfile
 FROM ubuntu:xenial
@@ -16,7 +18,7 @@ RUN apt-get -y update; \
     apt-get -y source nginx; \
     cd $(find . -maxdepth 1 -type d -name "nginx*") && \
     ls -ahl && \
-    git clone https://github.com/arut/nginx-rtmp-module.git && \
+    git clone https://github.com/WoozyMasta/nginx-rtmp-module.git && \
     sed -i "s|common_configure_flags := \\\|common_configure_flags := \\\--add-module=$(cd  nginx-rtmp-module && pwd) \\\|" debian/rules && \
     cat debian/rules && echo "^^" && \
     apt-get -y build-dep nginx && \
@@ -43,12 +45,12 @@ VOLUME ["/etc/nginx", "/var/cache/nginx"]
 CMD ["nginx", "-g", "daemon off;"]
 ```
 
-#### Alpine
+## Alpine
 
 ```Dockerfile
 FROM alpine:3.13.4 as builder
 RUN apk add --update build-base git bash gcc make g++ zlib-dev linux-headers pcre-dev openssl-dev
-RUN git clone https://github.com/arut/nginx-rtmp-module.git && \
+RUN git clone https://github.com/WoozyMasta/nginx-rtmp-module.git && \
     git clone https://github.com/nginx/nginx.git
 RUN cd nginx && ./auto/configure --add-module=../nginx-rtmp-module && make && make install
 

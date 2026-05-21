@@ -1,3 +1,6 @@
+# Getting Started on Windows
+
+```nginx
 rtmp {
     server {
         listen 1935;
@@ -28,3 +31,4 @@ http {
         }
     }
 }
+```
